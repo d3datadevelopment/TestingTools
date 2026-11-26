@@ -41,7 +41,9 @@ trait CanAccessRestricted
     {
         $class  = new ReflectionClass($object);
         $method = $class->getMethod($methodName);
-        $method->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $method->setAccessible(true);
+        }
 
         return $method->invokeArgs($object, $arguments);
     }
@@ -58,7 +60,9 @@ trait CanAccessRestricted
     {
         $reflection = new ReflectionClass($object);
         $property = $reflection->getProperty($valueName);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         $property->setValue($object, $value);
     }
 
@@ -74,7 +78,9 @@ trait CanAccessRestricted
     {
         $reflection = new ReflectionClass($object);
         $property = $reflection->getProperty($valueName);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         return $property->getValue($object);
     }
 
@@ -91,7 +97,9 @@ trait CanAccessRestricted
     public function setMockedClassValue(string $mockedClassName, MockObject $object, string $valueName, mixed $value): void
     {
         $property = new ReflectionProperty($mockedClassName, $valueName);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         $property->setValue($object, $value);
     }
 
@@ -109,7 +117,9 @@ trait CanAccessRestricted
     public function getMockedClassValue(string $mockedClassName, MockObject $object, string $valueName): mixed
     {
         $property = new ReflectionProperty($mockedClassName, $valueName);
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         return $property->getValue($object);
     }
 
@@ -135,7 +145,9 @@ trait CanAccessRestricted
         $container = ContainerFactory::getInstance();
         $reflection = new ReflectionClass($container);
         $property = $reflection->getProperty($this->getDIContainerPropertyName($reflection));
-        $property->setAccessible(true);
+        if (PHP_VERSION_ID < 80100) {
+            $property->setAccessible(true);
+        }
         $property->setValue($container, $builder);
     }
 
